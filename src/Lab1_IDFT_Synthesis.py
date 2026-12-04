@@ -17,7 +17,7 @@
 # | | |
 # |---|---|
 # | **Author** | Radosław Skrzypczyński — Informatyka II st., niestacjonarne, 1 sem., Gr. 2 |
-# | **Course** | Digital Signal Processing — prof. dr hab. Vasyl Martsenyuk |
+# | **Course** | Digital Signal Processing — dr inż. Halyna Nahorniak (course materials: prof. dr hab. Vasyl Martsenyuk) |
 # | **Repository** | https://github.com/Slayzerus/dsp-lab1 |
 #
 # **Task (Sec. 7 of the lab instructions).** Synthesize a discrete-time signal by using the IDFT in matrix
