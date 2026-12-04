@@ -4,7 +4,6 @@ Usage:  py -3.14 -X utf8 scripts/make_report.py [path/to/DSP_TemplateReport.docx
 Run after the notebook has been executed (the figures are taken from figures/).
 """
 import sys
-from datetime import date
 from pathlib import Path
 
 import numpy as np
@@ -16,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 FIG = ROOT / "figures"
 TEMPLATE = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT.parents[1] / "Lab3" / "DSP_TemplateReport.docx"
 REPO = "https://github.com/Slayzerus/dsp-lab1"
+DATE = "21.11.2026"        # day the exercise was carried out (notebook executed); kept when the report is regenerated
 
 VARIANTS = {
     1: [6, 2, 4, 3, 4, 5, 0, 0, 0, 0], 2: [10, 5, 6, 6, 2, 4, 3, 4, 5, 0, 0, 0, 0],
@@ -49,9 +49,9 @@ def f3(v):
     return f"{v:.3f}"
 
 
-rep = Report(TEMPLATE, lab=1, date=date.today().strftime("%d.%m.%Y"),
+rep = Report(TEMPLATE, lab=1, date=DATE,
              topic="Spectral analysis of deterministic signals: signal synthesis with the IDFT in matrix notation",
-             variant="wszystkie (1–15)")
+             variant="7 (obliczono też wszystkie warianty 1–15)", variant_label="Wariant")
 
 # 1 ---------------------------------------------------------------------------------------------------------------
 rep.heading("1. Problem statement")
@@ -137,6 +137,19 @@ rep.para("All 45 syntheses (15 variants × 3 values of N) agree with `numpy.fft.
          "Σ|x[k]|² = (1/N)·Σ|X[μ]|² holds, and identical vectors (e.g. variants 1, 3, 11, 13) "
          "give identical signals. The synthesized signals are plotted below, one figure per group "
          "(blue: Re x[k], orange: Im x[k], grey line: |x[k]|).")
+X7 = VARIANTS[7]
+x7 = [synth(X7, m * X7.size) for m in (1, 2, 4)]
+rep.subheading("Own variant 7")
+rep.para(f"Variant 7 forms its own group {GROUP_OF[7]} (no other variant has the same vector): "
+         f"x_μ = [{', '.join(f'{v:g}' for v in X7)}]ᵀ, N₀ = {X7.size}, synthesized for N = {X7.size}, "
+         f"{2 * X7.size} and {4 * X7.size}. {int(np.count_nonzero(X7))} coefficients (μ = 0 … 6) are non-zero and "
+         "the vector is not conjugate-symmetric (X[N−μ] ≠ X*[μ]), so x[k] is complex. All coefficients are "
+         "non-negative, so the components are in phase at k = 0 and x[0] = ΣX[μ]/N is the maximum of |x[k]|: "
+         f"{x7[0][0].real:.1f} → {x7[1][0].real:.1f} → {x7[2][0].real:.1f} for the three lengths. "
+         f"DC = X[0]/N₀ = {X7[0] / X7.size:.1f}, max|Im x| = {np.abs(x7[0].imag).max():.3f} for N = N₀. "
+         f"A larger N samples the same periodic function more densely and scales it by 1/N "
+         f"(figure of group {GROUP_OF[7]} below).")
+rep.subheading("All variants")
 for g, nos in GROUPS.items():
     X0 = VARIANTS[nos[0]]
     stem = f"fig{2 + int(g[1:]):02d}_{g}_variants_{'_'.join(map(str, nos))}.png"

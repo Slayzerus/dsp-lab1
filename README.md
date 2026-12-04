@@ -1,6 +1,6 @@
 # DSP Lab 1 – Signal synthesis with the IDFT in matrix notation
 
-Digital Signal Processing (prof. dr hab. Vasyl Martsenyuk), UBB — Radosław Skrzypczyński, Informatyka II st., Gr. 2.
+Digital Signal Processing (prof. dr hab. Vasyl Martsenyuk), UBB — Radosław Skrzypczyński, Informatyka II st., Gr. 2. Own variant: **7**; all 15 variants are computed.
 
 **Task:** synthesize a discrete-time signal by using the IDFT in matrix notation, x_k = (1/N)·W·x_μ with
 W = exp(+j2π/N ⊙ K) and K = outer(k, μ), for different values of N; show the matrices W and K; plot the
